@@ -1,49 +1,18 @@
-import * as model from '../models/exemploModel.js';
+import * as model from '../models/foodModel.js';
 
 export const getAll = async (req, res) => {
     try {
-        const exemplos = await model.findAll(req.query);
+        const food = await model.findAll(req.query);
 
-        if (!exemplos || exemplos.length === 0) {
+        if (!food || food.length === 0) {
             return res.status(200).json({
-                message: 'Nenhum registro encontrado.',
+                message: 'Nenhum prato encontrado.',
             });
         }
-        res.json(exemplos);
+        res.json(food);
     } catch (error) {
         console.error('Erro ao buscar:', error);
-        res.status(500).json({ error: 'Erro ao buscar registros' });
-    }
-};
-
-export const create = async (req, res) => {
-    try {
-        if (!req.body || Object.keys(req.body).length === 0) {
-            return res.status(400).json({
-                error: 'Corpo da requisição vazio. Envie os dados do exemplo!',
-            });
-        }
-
-        const { nome, descricao, ano, preco } = req.body;
-
-        if (!nome) return res.status(400).json({ error: 'O nome (nome) é obrigatório!' });
-        if (!ano) return res.status(400).json({ error: 'O ano (ano) é obrigatório!' });
-        if (!preco) return res.status(400).json({ error: 'O preço (preco) é obrigatório!' });
-
-        const data = await model.create({
-            nome,
-            descricao,
-            ano: parseInt(ano),
-            preco: parseFloat(preco),
-        });
-
-        res.status(201).json({
-            message: 'Registro cadastrado com sucesso!',
-            data,
-        });
-    } catch (error) {
-        console.error('Erro ao criar:', error);
-        res.status(500).json({ error: 'Erro interno no servidor ao salvar o registro.' });
+        res.status(500).json({ error: 'Erro ao buscar prato.' });
     }
 };
 
@@ -66,13 +35,48 @@ export const getById = async (req, res) => {
     }
 };
 
+export const create = async (req, res) => {
+    try {
+        if (!req.body || Object.keys(req.body).length === 0) {
+            return res.status(400).json({
+                error: 'Corpo da requisição vazio. Envie os dados do exemplo!',
+            });
+        }
+
+        const { name, description, price, category, avaliable } = req.body;
+
+        if (!name) return res.status(400).json({ error: 'O nome (nome) é obrigatório!' });
+        if (!description) return res.status(400).json({ error: 'O ano (ano) é obrigatório!' });
+        if (!price) return res.status(400).json({ error: 'O preço (preco) é obrigatório!' });
+        if (!category) return res.status(400).json({ error: 'A categoria (categoria) é obrigatória!' });
+
+        const data = await model.create({
+            name,
+            description,
+            price: parseFloat(price),
+            category,
+            avaliable
+        });
+
+        res.status(201).json({
+            message: 'Registro cadastrado com sucesso!',
+            data,
+        });
+    } catch (error) {
+        console.error('Erro ao criar:', error);
+        res.status(500).json({ error: 'Erro interno no servidor ao salvar o registro.' });
+    }
+};
+
+
+
 export const update = async (req, res) => {
     try {
         const { id } = req.params;
 
         if (!req.body || Object.keys(req.body).length === 0) {
             return res.status(400).json({
-                error: 'Corpo da requisição vazio. Envie os dados do exemplo!',
+                error: 'Corpo da requisição vazio. Envie os dados do prato!',
             });
         }
 
@@ -85,7 +89,7 @@ export const update = async (req, res) => {
 
         const data = await model.update(id, req.body);
         res.json({
-            message: `O registro "${data.nome}" foi atualizado com sucesso!`,
+            message: `O registro "${data.name}" foi atualizado com sucesso!`,
             data,
         });
     } catch (error) {
@@ -100,16 +104,16 @@ export const remove = async (req, res) => {
 
         if (isNaN(id)) return res.status(400).json({ error: 'ID inválido.' });
 
-        const exists = await model.findById(id);
-        if (!exists) {
+        const food = await model.findById(id);
+        if (!food) {
             return res.status(404).json({ error: 'Registro não encontrado para deletar.' });
         }
 
         await model.remove(id);
         res.json({
-            message: `O registro "${exists.nome}" foi deletado com sucesso!`,
-            deletado: exists,
-        });
+            message: `O registro "${food.name}" foi deletado com sucesso!`,
+            deletado: food,
+       });
     } catch (error) {
         console.error('Erro ao deletar:', error);
         res.status(500).json({ error: 'Erro ao deletar registro' });

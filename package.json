@@ -9,7 +9,10 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "nodemon src/server.js"
   },
-  "keywords": ["Node.js", "Food"],
+  "keywords": [
+    "Node.js",
+    "Food"
+  ],
   "author": "Ana Júlia",
   "license": "MIT",
   "dependencies": {

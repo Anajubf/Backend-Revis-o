@@ -12,7 +12,7 @@ model food {
     description String
     price Decimal @db.Decimal(10,2)
     category String
-    avaliable Boolean @default(true)
+    avaliable Boolean 
     createdAt DateTime @default(now())
     updatedAt DateTime @updatedAt
 
