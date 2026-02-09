@@ -50,6 +50,14 @@ export const create = async (req, res) => {
         if (!price) return res.status(400).json({ error: 'O preço (preco) é obrigatório!' });
         if (!category) return res.status(400).json({ error: 'A categoria (categoria) é obrigatória!' });
 
+        if (price === undefined || isNaN(price) || Number(price) <= 0) return res.status(400).json({ error: 'O preço deve ser um número positivo!' });
+
+        const validCategories = ['Lanche', 'Bebida', 'Vegetariano', 'Acompanhamento', 'Pizza', 'Saudável', 'Sobremesa'];
+
+        if (!validCategories.includes(category)) {
+            return res.status(400).json({ error: 'Categoria inválida!)' });
+        }
+
         const data = await model.create({
             name,
             description,
