@@ -43,7 +43,7 @@ export const create = async (req, res) => {
             });
         }
 
-        const { name, description, price, category, avaliable } = req.body;
+        const { name, description, price, category, available } = req.body;
 
         if (!name) return res.status(400).json({ error: 'O nome (nome) é obrigatório!' });
         if (!description) return res.status(400).json({ error: 'O ano (ano) é obrigatório!' });
@@ -63,7 +63,7 @@ export const create = async (req, res) => {
             description,
             price: parseFloat(price),
             category,
-            avaliable
+            available: true
         });
 
         res.status(201).json({

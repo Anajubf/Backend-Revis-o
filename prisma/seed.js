@@ -13,7 +13,7 @@ async function main() {
 
     await prisma.food.createMany({
         data: [
-            [
+            
   {
     name: 'Cachorro Quente Gourmet',
     description: 'Salsicha artesanal, maionese de ervas e batata palha extra fina',
@@ -68,7 +68,7 @@ async function main() {
     description: 'Bolinho quente de chocolate com uma bola de sorvete de baunilha',
     price: 22.0,
     category: 'Sobremesa',
-    available: false,
+    available: true,
   },
   {
     name: 'Batata Frita Suprema',
@@ -103,7 +103,7 @@ async function main() {
     description: 'Brownie artesanal com nozes e calda quente de chocolate',
     price: 15.0,
     category: 'Sobremesa',
-    available: false,
+    available: true,
   },
   {
     name: 'Açaí na Tigela 500ml',
@@ -112,8 +112,8 @@ async function main() {
     category: 'Sobremesa',
     available: true,
   }
-]
-        ],
+],
+        
     });
 
     console.log('✅ Seed concluído!');

@@ -5,14 +5,14 @@ export const create = async (data) => {
 };
 
 export const findAll = async (filters = {}) => {
-    const { name, description, price, category, avaliable } = filters;
+    const { name, description, price, category, available } = filters;
     const where = {};
 
     if (name) where.name = { contains: name, mode: 'insensitive' };
     if (description) where.description = { contains: description, mode: 'insensitive' };
     if (price !== undefined) where.price = parseFloat(price);
     if (category) where.category = { contains: category, mode: 'insensitive'};
-    if (avaliable !==undefined) where.avaliable = avaliable === true;
+    if (available !==undefined) where.available = available=== true;
 
     return await prisma.food.findMany({
         where,
